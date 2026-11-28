@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>RandomChat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <a class="brand" href="#">
+                <span class="brand-icon">✦</span>
+                <span>random<span class="brand-light">chat</span></span>
+            </a>
+
+            <div class="online-indicator">
+
+                <span class="online-dot"></span>
+
+                <span id="onlineCount">0 online</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROFILE SCREEN -->
+
+        <section id="profileSection" class="screen">
+
+            <div class="welcome-card">
+
+                <div class="welcome-icon">✦</div>
+
+                <p class="eyebrow">MEET SOMEONE NEW</p>
+
+                <h1>
+                    Every stranger is<br>
+                    a new story.
+                </h1>
+
+                <p class="subtitle">
+                    Create your profile and start a conversation
+                    with someone new.
+                </p>
+
+                <form id="profileForm">
+
+                    <label for="username">Your name</label>
+
+                    <input type="text" id="username" maxlength="25" placeholder="Enter your name" autocomplete="name"
+                        required>
+
+                    <label for="gender">Your gender</label>
+
+                    <select id="gender" required>
+
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <p id="profileError" class="error-message"></p>
+
+                    <button type="submit" class="primary-button" id="profileSubmitBtn">
+                        Continue <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="privacy-note">
+                    Your profile is only used for your chat session.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SCREEN -->
+
+        <section id="searchSection" class="screen hidden">
+
+            <div class="search-card">
+
+                <!-- PROFILE SUMMARY -->
+
+                <div class="profile-summary">
+
+                    <div id="profileAvatar" class="avatar">?</div>
+
+                    <div class="profile-details">
+
+                        <strong id="savedName">Your name</strong>
+
+                        <span id="savedGender">Your profile</span>
+
+                    </div>
+
+                    <button id="editProfileBtn" class="text-button" type="button">
+                        Edit
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH CONTENT -->
+
+                <div class="search-content">
+
+                    <div id="searchAnimation" class="search-animation">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                        <div class="search-symbol">✦</div>
+
+                    </div>
+
+
+                    <p class="eyebrow">YOUR NEXT CONVERSATION</p>
+
+                    <h1 id="statusTitle">
+                        Ready to meet someone?
+                    </h1>
+
+                    <p id="statusMessage" class="subtitle">
+                        Connect and we'll find someone who's waiting to chat.
+                    </p>
+
+
+                    <!-- COUNTDOWN -->
+
+                    <div id="searchTimer" class="search-timer hidden">
+
+                        <div class="countdown-circle">
+
+                            <svg viewBox="0 0 100 100">
+
+                                <circle class="timer-track" cx="50" cy="50" r="44" />
+
+                                <circle id="timerProgress" class="timer-progress" cx="50" cy="50" r="44" />
+
+                            </svg>
+
+                            <span id="timerSeconds">15</span>
+
+                        </div>
+
+                        <p>Seconds remaining</p>
+
+                    </div>
+
+
+                    <!-- START BUTTON -->
+
+                    <button id="connectBtn" class="primary-button" type="button">
+                        Start chatting <span>→</span>
+                    </button>
+
+
+                    <!-- CANCEL BUTTON -->
+
+                    <button id="cancelBtn" class="secondary-button hidden" type="button">
+                        Cancel search
+                    </button>
+
+
+                    <!-- NO USER FOUND -->
+
+                    <div id="noUserFound" class="no-user-found hidden">
+
+                        <div class="no-user-icon">⌕</div>
+
+                        <h2>No user found!</h2>
+
+                        <p>
+                            We couldn't find anyone available right now.
+                        </p>
+
+                        <p class="try-hint">
+                            Don't worry. There are more people to meet!
+                        </p>
+
+                        <button id="retryBtn" class="primary-button" type="button">
+                            Try again <span>↻</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <div class="search-footer">
+
+                    <span class="online-dot"></span>
+
+                    <span>One conversation at a time</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT SCREEN -->
+
+        <section id="chatSection" class="screen hidden">
+
+            <div class="chat-card">
+
+
+                <!-- CHAT HEADER -->
+
+                <div class="chat-header">
+
+                    <div class="partner-info">
+
+                        <div id="partnerAvatar" class="avatar partner-avatar">
+                            ?
+                        </div>
+
+                        <div>
+
+                            <strong id="partnerName">Stranger</strong>
+
+                            <div class="partner-status">
+
+                                <span class="online-dot"></span>
+
+                                Connected
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button id="nextBtn" class="next-button" type="button">
+                        Next <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div id="messages" class="messages">
+
+                    <div class="chat-intro">
+
+                        <span>✦</span>
+
+                        <p>You're connected! Say hello.</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGE INPUT -->
+
+                <form id="messageForm" class="message-form">
+
+                    <input id="messageInput" type="text" maxlength="2000" placeholder="Write a message..."
+                        autocomplete="off" required>
+
+                    <button id="sendBtn" type="submit" aria-label="Send message">
+                        ↑
+                    </button>
+
+                </form>
+
+
+                <p class="chat-footnote">
+                    Be respectful. You can move to another conversation anytime.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="app-footer">
+            Made for conversations, not profiles.
+        </footer>
+
+    </main>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
